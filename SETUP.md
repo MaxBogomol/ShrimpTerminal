@@ -3,7 +3,6 @@
 `sudo raspi-config`
 
 - i2c
-- X11
 
 # config
 
@@ -13,7 +12,8 @@
 hdmi_group=2
 hdmi_mode=87
 hdmi_cvt 1024 600 60 6 0 0 0
-dtoverlay=ads7846,cs=1,penirq=25,penirq_pull=2,speed=50000,keep_vref_on=0,swapxy=1,pmax=255,xohms=150,xmin=200,xmax=3900,ymin=200,ymax=3900
+
+dtoverlay=waveshare-ads7846,penirq=25,xmin=3660,xmax=120,ymin=90,ymax=4030,speed=50000,swapxy
 
 dtparam=i2c_arm=on
 dtoverlay=i2c-rtc,ds3231
@@ -28,9 +28,9 @@ disable_splash=1
 # RTC
 
 `sudo apt install util-linux-extra`
+```
 
 `sudo nano /etc/rc.local`
-```
 /sbin/hwclock -s
 exit0
 ```
@@ -72,7 +72,6 @@ scrot ~/Pictures/Screenshots/%Y-%m-%d-%H%M%S_\$wx\$h_scrot.png
 
 `sudo apt install vim`  
 `sudo apt install openvpn`  
-`sudo apt install onboard`
 
 # flatpak apps
 
@@ -82,8 +81,3 @@ scrot ~/Pictures/Screenshots/%Y-%m-%d-%H%M%S_\$wx\$h_scrot.png
 `flatpak run io.mgba.mGBA`  
 `flatpak install flathub net.kuribo64.melonDS`  
 `flatpak install flathub org.ppsspp.PPSSPP`  
-
-`sudo nano /var/lib/flatpak/exports/share/applications/io.mgba.mGBA.desktop`
-```
-Exec=env LIBGL_ALWAYS_SOFTWARE=1 /usr/bin/flatpak
-```
