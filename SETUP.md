@@ -21,9 +21,8 @@ dtoverlay=i2c-rtc,ds3231
 disable_splash=1
 ```
 
-`sudo apt install xserver-xorg-input-evdev`  
-`sudo nano /usr/share/X11/xorg.conf.d/45-evdev.conf` paste from 45-evdev.conf  
-`sudo nano /usr/share/X11/xorg.conf.d/99-calibration.conf` paste from 99-calibration.conf
+`sudo apt install evtest` - for calibration
+`cp waveshare-ads7846.dtbo /boot/overlays/` - in configs folder
 
 # RTC
 
@@ -78,6 +77,6 @@ scrot ~/Pictures/Screenshots/%Y-%m-%d-%H%M%S_\$wx\$h_scrot.png
 `sudo apt install flatpak`  
 `flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo`  
 
-`flatpak run io.mgba.mGBA`  
+`flatpak install flathub io.mgba.mGBA`  
 `flatpak install flathub net.kuribo64.melonDS`  
 `flatpak install flathub org.ppsspp.PPSSPP`  
